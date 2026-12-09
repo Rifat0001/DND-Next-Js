@@ -1,0 +1,16 @@
+import { cn } from "@/lib/utils";
+
+const variants = {
+  primary: "border border-brand bg-brand text-white hover:bg-brand-dark",
+  "outline-light": "border border-white/30 text-white hover:bg-white/15",
+};
+
+export type ButtonVariant = keyof typeof variants;
+
+export function buttonStyles(variant: ButtonVariant = "primary", className?: string) {
+  return cn(
+    "inline-flex items-center justify-center gap-2 rounded-md px-5 py-3.5 font-display text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none",
+    variants[variant],
+    className,
+  );
+}

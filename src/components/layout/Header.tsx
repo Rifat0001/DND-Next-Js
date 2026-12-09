@@ -1,12 +1,11 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
-import { mainNav } from "@/data/site";
 
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
+import NavLinks from "./NavLinks";
 
 export default function Header() {
   return (
@@ -15,23 +14,12 @@ export default function Header() {
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm font-medium text-body transition-colors hover:text-ink"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <NavLinks />
         </nav>
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
-            <ButtonLink href="#contact">
+            <ButtonLink href="/contact">
               Talk to an Expert
               <ArrowRight className="size-4" />
             </ButtonLink>

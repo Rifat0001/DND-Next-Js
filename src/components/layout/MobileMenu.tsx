@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 import ButtonLink from "@/components/ui/ButtonLink";
 import { mainNav } from "@/data/site";
+import { cn, isActivePath } from "@/lib/utils";
 
 export default function MobileMenu() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
 
@@ -47,7 +50,11 @@ export default function MobileMenu() {
                 <Link
                   href={item.href}
                   onClick={close}
-                  className="block py-4 font-medium transition-colors hover:text-brand"
+                  aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
+                  className={cn(
+                    "block py-4 font-medium transition-colors hover:text-brand",
+                    isActivePath(pathname, item.href) && "text-brand",
+                  )}
                 >
                   {item.label}
                 </Link>
@@ -56,7 +63,7 @@ export default function MobileMenu() {
           </ul>
 
           <div className="px-4 pt-2 pb-6 sm:px-6">
-            <ButtonLink href="#contact" onClick={close} className="w-full">
+            <ButtonLink href="/contact" onClick={close} className="w-full">
               Talk to an Expert
               <ArrowRight className="size-4" />
             </ButtonLink>
